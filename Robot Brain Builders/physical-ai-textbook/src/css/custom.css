@@ -1,0 +1,80 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #0b1ba5;
+  --ifm-color-primary-dark: #29784c;
+  --ifm-color-primary-darker: #130c36;
+  --ifm-color-primary-darkest: #205d3b;
+  --ifm-color-primary-light: #73b608;
+  --ifm-color-primary-lighter: #359962;
+  --ifm-color-primary-lightest: #140183;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #19066b;
+  --ifm-color-primary-dark: #2517a1;
+  --ifm-color-primary-darker: #1d28c5;
+  --ifm-color-primary-darkest: #bae227;
+  --ifm-color-primary-light: #29d5b0;
+  --ifm-color-primary-lighter: #1e0db8;
+  --ifm-color-primary-lightest: #2f13ad;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Apply Times New Roman font globally */
+body {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.markdown {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.navbar {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.footer {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.menu {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.button {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.alert {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.code-block {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.tab-item {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+/* Preserve monospace for code elements within markdown */
+code {
+  font-family: var(--ifm-font-family-monospace) !important;
+}
+
+pre {
+  font-family: var(--ifm-font-family-monospace) !important;
+}

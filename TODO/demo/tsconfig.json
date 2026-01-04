@@ -1,0 +1,11 @@
+
+{
+    "compilerOptions": {
+        "module": "NodeNext",
+        "moduleResolution": "nodenext",
+        "forceConsistentCasingInFileNames": true,
+        "target": "ES2020",
+        "outDir": "dist",
+        "strict": true
+    }
+}

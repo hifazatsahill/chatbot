@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .chat-container { height: calc(100vh - 200px); }
+        .message-bubble { max-width: 80%; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-blue-600">AI Chat Demo</h1>
+            <p class="text-gray-600">Powered by Google Gemini & Vercel</p>
+        </header>
+
+        <div class="bg-white rounded-lg shadow-lg p-6 max-w-4xl mx-auto">
+            <div id="chat-box" class="chat-container overflow-y-auto mb-6 flex flex-col space-y-4 p-4 border border-gray-200 rounded">
+                <!-- Messages will appear here -->
+                <div class="self-start bg-blue-100 text-blue-800 p-3 rounded-lg message-bubble">
+                    Hello! How can I help you today?
+                </div>
+            </div>
+
+            <div class="flex space-x-4">
+                <input type="text" id="user-input" placeholder="Type your message..."
+                    class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button id="send-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition duration-300">
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        function appendMessage(text, isUser = false) {
+            const div = document.createElement('div');
+            div.className = isUser
+                ? 'self-end bg-blue-600 text-white p-3 rounded-lg message-bubble'
+                : 'self-start bg-gray-200 text-gray-800 p-3 rounded-lg message-bubble';
+            div.textContent = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        async function handleSend() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            appendMessage(message, true);
+            userInput.value = '';
+
+            // Show thinking state
+            const thinkingDiv = document.createElement('div');
+            thinkingDiv.className = 'self-start bg-gray-100 text-gray-500 italic p-3 rounded-lg message-bubble';
+            thinkingDiv.textContent = 'Thinking...';
+            chatBox.appendChild(thinkingDiv);
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+                chatBox.removeChild(thinkingDiv);
+
+                if (data.reply) {
+                    appendMessage(data.reply);
+                } else {
+                    appendMessage('Error: ' + (data.error || 'Unknown error'));
+                }
+            } catch (error) {
+                chatBox.removeChild(thinkingDiv);
+                appendMessage('Error: Could not connect to API');
+            }
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+    </script>
+</body>
+</html>

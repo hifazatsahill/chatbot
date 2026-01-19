@@ -1,0 +1,73 @@
+# Dependencies
+node_modules/
+
+# Production builds
+/build
+/dist
+/out
+
+# Environment variables
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Testing
+jest/
+jest.config.js
+jest.setup.js
+coverage/
+
+# Browser extensions
+*.tmEditor.tsx
+
+# Next.js
+.next
+.nft.json
+.next/**
+!.next/cache/
+!.next/cache/**/*
+
+# Next.js export
+out/
+
+# TypeScript
+*.tsbuildinfo
+*.bak
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Debug
+debug.log
+*.log
+
+# Local development
+.env.local
+.env.production.local
+.env.development.local
+
+# Temporary files
+*.tmp
+*.temp
